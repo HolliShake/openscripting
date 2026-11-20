@@ -52,7 +52,7 @@ func gradientColor(t float64) RGB {
 }
 
 func printGradientLogo() {
-	logo := []string{
+	logo := [...]string{
 		" ██████╗ ██████╗ ███████╗███╗   ██╗███████╗ ██████╗██████╗ ██╗██████╗ ████████╗",
 		"██╔═══██╗██╔══██╗██╔════╝████╗  ██║██╔════╝██╔════╝██╔══██╗██║██╔══██╗╚══██╔══╝",
 		"██║   ██║██████╔╝█████╗  ██╔██╗ ██║███████╗██║     ██████╔╝██║██████╔╝   ██║",
@@ -62,18 +62,18 @@ func printGradientLogo() {
 	}
 
 	fmt.Println()
-
 	for _, line := range logo {
-		runes := []rune(line)
-		width := len(runes) - 1
+		width := utf8.RuneCountInString(line) - 1
 
 		if width < 1 {
 			width = 1
 		}
 
-		for i, ch := range runes {
-			t := float64(i) / float64(width)
+		runeIndex := 0
+		for _, ch := range line {
+			t := float64(runeIndex) / float64(width)
 			c := gradientColor(t)
+			runeIndex++
 
 			fmt.Printf(
 				"\033[38;2;%d;%d;%dm%c",
